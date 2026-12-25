@@ -13,6 +13,37 @@ The Cortex-M4 firmware is compiled as C. The C++ test runs on the host through C
 
 The board firmware drives the PD12 LED with TIM2 interrupts, writes and receives on USART2, reads a BMP180 chip ID over I2C1, and samples a modeled AD4011 ADC over SPI1. A free local website provides hardware, telemetry, register, and test report views. A separate Tkinter desktop dashboard is also included.
 
+## Result screenshots
+
+### Virtual microcontroller dashboard
+
+The Tkinter dashboard displays the firmware event stream and peripheral status. The screenshot captures the dashboard while its status cards are still waiting for telemetry.
+
+![Virtual microcontroller dashboard](docs/images/dashboard.png)
+
+### Renode UART output
+
+The Renode monitor and USART2 analyzer show the running firmware's LED transitions and timer heartbeat messages.
+
+![Renode monitor and USART2 output](docs/images/renode-uart.png)
+
+## Live demonstration
+
+The live dashboard runs locally with Renode and the ARM GNU Toolchain installed and available on PATH. GitHub displays the screenshots above, and visitors can run the simulation after cloning the repository.
+
+From the project directory in PowerShell, build the firmware and start the website.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1
+python web/server.py
+```
+
+Open `http://127.0.0.1:8765` if the browser does not open automatically. Select **Start**, then **Live dashboard** to watch UART messages and timer updates. Send ASCII text using the serial monitor to exercise UART receive. The **Test reports** view can run the Renode validation suite when its dependencies are installed.
+
+Press **Ctrl+C** in the server terminal to stop the demonstration. GitHub Pages alone cannot run the Renode process or the Python backend.
+
+During a local verification run, Renode reported a ready BMP180, 10 timer ticks, an ADC reading of approximately 0.99998 V, and one received UART byte after sending `P`.
+
 ## Project structure
 
 ```text
