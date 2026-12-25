@@ -109,17 +109,7 @@ x/wx 0x40023830
 
 At `main`, the PC should point into the ELF's code and SP should be in RAM. `step` advances one source/assembly instruction when debug symbols are available. `x/wx` reads one 32-bit word at the RCC GPIO clock register address.
 
-## 9. Explore the live desktop dashboard
-
-In VS Code, run **Terminal → Run Task → Open Virtual Microcontroller Dashboard**, then click **Start simulation** in its window. The dashboard starts Renode and connects to USART2 over a local TCP socket terminal. Match a card to its source: LED lines come from `TIM2_IRQHandler`, BMP180 status and the ADC sample come from `main`, and the timer count advances on `TICK` heartbeat messages. The displayed voltage is decoded from the AD4011 sample using the same reference voltage and full-scale count as the Robot test. Click **Send UART P** to send byte `P` into USART2 and observe the receive ISR acknowledgement. Stop the simulation before closing the dashboard.
-
-## 10. Open the four-view website
-
-Run **Terminal → Run Task → Open Virtual ARM Cortex-M4 Website**. The browser loads from `web/`; `web/server.py` starts the local HTTP API and controls Renode. The backend connects to USART2 over a local TCP socket before it starts the CPU, so it can capture the boot messages. The web views consume that same live data: the board diagram and charts show the LED/ADC, the UART console shows actual firmware lines, and the register viewer reads core/peripheral values from the Renode monitor. **Run all tests** stops the live session first, invokes `renode-test`, then displays test states parsed from Robot Framework's XML output.
-
-Change the ADC input in the Hardware view and apply it; the backend sets the virtual AD4011 source and restarts firmware because the current `main` samples the ADC once at boot. The PA0 button is explicitly marked unconfigured. Temperature and pressure are not displayed as readings because current firmware only checks BMP180 ID `0x55`. These are useful examples of distinguishing a virtual board drawing from behavior implemented in firmware.
-
-## 11. Modify one thing at a time
+## 9. Modify one thing at a time
 
 Good exercises after you can explain the code:
 

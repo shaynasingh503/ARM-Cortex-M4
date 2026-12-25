@@ -1,5 +1,5 @@
-# Install with: python -m pip install --user -r requirements-test.txt
-# Renode's test runner uses these official Robot Framework runtime dependencies.
+# Renode Robot Framework test runner dependencies.
+# Install with your package manager before running renode-test.
 robotframework==6.1
 robotframework-retryfailed==0.2.0
 psutil==5.9.4

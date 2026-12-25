@@ -5,17 +5,34 @@
       "label": "Build Cortex-M4 firmware",
       "type": "shell",
       "command": "powershell",
-      "args": ["-ExecutionPolicy", "Bypass", "-File", "scripts/build.ps1"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/build.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "problemMatcher": "$gcc",
-      "group": { "kind": "build", "isDefault": true }
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
     },
     {
       "label": "Run firmware in Renode",
       "type": "shell",
       "command": "renode",
-      "args": ["--console", "--disable-gui", "--execute", "include @renode/run.resc"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "--console",
+        "--disable-gui",
+        "--execute",
+        "include @renode/run.resc"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "dependsOn": "Build Cortex-M4 firmware",
       "problemMatcher": []
     },
@@ -23,26 +40,13 @@
       "label": "Run visual Renode demo",
       "type": "shell",
       "command": "renode",
-      "args": ["--execute", "include @renode/demo.resc"],
-      "options": { "cwd": "${workspaceFolder}" },
-      "dependsOn": "Build Cortex-M4 firmware",
-      "problemMatcher": []
-    },
-    {
-      "label": "Open Virtual Microcontroller Dashboard",
-      "type": "shell",
-      "command": "python",
-      "args": ["scripts/dashboard.py"],
-      "options": { "cwd": "${workspaceFolder}" },
-      "dependsOn": "Build Cortex-M4 firmware",
-      "problemMatcher": []
-    },
-    {
-      "label": "Open Virtual ARM Cortex-M4 Website",
-      "type": "shell",
-      "command": "python",
-      "args": ["web/server.py"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "--execute",
+        "include @renode/demo.resc"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "dependsOn": "Build Cortex-M4 firmware",
       "problemMatcher": []
     },
@@ -50,8 +54,15 @@
       "label": "Start Renode GDB server",
       "type": "shell",
       "command": "renode",
-      "args": ["--console", "--disable-gui", "--execute", "include @renode/gdb.resc"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "--console",
+        "--disable-gui",
+        "--execute",
+        "include @renode/gdb.resc"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "dependsOn": "Build Cortex-M4 firmware",
       "problemMatcher": []
     },
@@ -59,16 +70,27 @@
       "label": "Connect ARM GDB",
       "type": "shell",
       "command": "powershell",
-      "args": ["-ExecutionPolicy", "Bypass", "-File", "scripts/run-gdb.ps1"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/run-gdb.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "problemMatcher": []
     },
     {
       "label": "Run Renode peripheral tests",
       "type": "shell",
       "command": "renode-test",
-      "args": ["tests/renode_peripherals.robot"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "tests/renode_peripherals.robot"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "dependsOn": "Build Cortex-M4 firmware",
       "problemMatcher": []
     },
@@ -76,8 +98,46 @@
       "label": "Run host GPIO validation",
       "type": "shell",
       "command": "powershell",
-      "args": ["-ExecutionPolicy", "Bypass", "-File", "scripts/test-host.ps1"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/test-host.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Cortex-M4 C++ firmware",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "scripts/build-cpp.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "Run C++ Renode demo",
+      "type": "shell",
+      "command": "renode",
+      "args": [
+        "--execute",
+        "include @renode/cpp-demo.resc"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "Build Cortex-M4 C++ firmware",
       "problemMatcher": []
     }
   ]
