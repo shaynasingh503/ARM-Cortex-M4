@@ -2,6 +2,15 @@
 
 This project builds Embedded C firmware for an STM32F407 Cortex-M4 and runs it on Renode's virtual STM32F4 Discovery board. Drivers access memory-mapped registers directly; the firmware does not use Arduino libraries or STM32 HAL.
 
+## Languages
+
+- **Embedded C (C11)** — bare-metal firmware, startup code, and peripheral drivers.
+- **C++ (C++11 or newer)** — host-side GPIO validation linked against the C driver library in `tests/test_gpio.cpp`.
+- **Python** — local dashboard and simulation control.
+- **HTML, CSS, and JavaScript** — browser dashboard.
+
+The Cortex-M4 firmware is compiled as C. The C++ test runs on the host through CMake and CTest.
+
 The board firmware drives the PD12 LED with TIM2 interrupts, writes and receives on USART2, reads a BMP180 chip ID over I2C1, and samples a modeled AD4011 ADC over SPI1. A free local website provides hardware, telemetry, register, and test report views. A separate Tkinter desktop dashboard is also included.
 
 ## Project structure
