@@ -1,0 +1,3 @@
+# Start the GDB stub; autostartEmulation begins when GDB connects.
+include @renode/board.resc
+machine StartGdbServer 3333 true

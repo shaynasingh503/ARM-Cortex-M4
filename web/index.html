@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>Virtual ARM Cortex-M4 | Embedded Systems Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#hardware" aria-label="Virtual MCU home">
+        <span class="brand-mark">µC</span>
+        <span><strong>CORE LAB</strong><small>STM32F407 · Renode</small></span>
+      </a>
+      <div class="side-label">PROJECT VIEWS</div>
+      <nav class="nav-tabs" aria-label="Project views">
+        <button class="nav-tab active" data-view="hardware"><span>▦</span> Virtual hardware</button>
+        <button class="nav-tab" data-view="dashboard"><span>◷</span> Live dashboard</button>
+        <button class="nav-tab" data-view="registers"><span>⌘</span> Register viewer</button>
+        <button class="nav-tab" data-view="tests"><span>✓</span> Test reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-dot" id="connection-dot"></div>
+        <div><strong id="side-status">Simulation stopped</strong><small>Local Renode session</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">EMBEDDED SYSTEMS SIMULATION</div>
+          <h1 id="page-title">Virtual hardware</h1>
+        </div>
+        <div class="top-actions">
+          <span class="status-pill" id="status-pill"><i></i> STOPPED</span>
+          <button class="button button-primary" data-action="start">▶ Start</button>
+          <button class="button" data-action="pause">Ⅱ Pause</button>
+          <button class="button" data-action="reset">↻ Reset</button>
+          <button class="button button-danger" data-action="stop">■ Stop</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-hardware">
+        <div class="intro-row">
+          <div><h2>STM32F4 Discovery virtual board</h2><p>Watch firmware driven hardware update from live Renode UART data.</p></div>
+          <div class="live-chip"><span></span> LIVE SIMULATION</div>
+        </div>
+        <div class="hardware-layout">
+          <article class="panel board-panel">
+            <div class="panel-head"><div><h3>Virtual board</h3><p>Click a component for its pin mapping</p></div><span class="board-tag">STM32F407G-DISC1</span></div>
+            <svg class="board-svg" viewBox="0 0 760 430" role="img" aria-label="Diagram of the virtual STM32F407 board and peripherals">
+              <defs>
+                <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3a705f"/></pattern>
+                <filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <rect x="24" y="26" width="712" height="378" rx="22" fill="#123e35" stroke="#25765d" stroke-width="3"/>
+              <rect x="24" y="26" width="712" height="378" rx="22" fill="url(#dots)" opacity=".8"/>
+              <text x="53" y="60" class="svg-board-title">STM32F4 DISCOVERY</text>
+              <text x="54" y="80" class="svg-subtitle">VIRTUAL PERIPHERAL MAP</text>
+              <rect x="264" y="130" width="232" height="162" rx="13" fill="#101923" stroke="#73869a" stroke-width="2"/>
+              <rect x="282" y="149" width="196" height="124" rx="5" fill="#192635" stroke="#2e485b"/>
+              <text x="380" y="190" text-anchor="middle" class="svg-chip">STM32F407</text>
+              <text x="380" y="214" text-anchor="middle" class="svg-chip-sub">ARM Cortex-M4 · 168 MHz core</text>
+              <text x="380" y="240" text-anchor="middle" class="svg-chip-sub" id="svg-cpu-status">SIMULATION STOPPED</text>
+              <g stroke="#b5c3cd" stroke-width="4">
+                <path d="M246 151h18M246 174h18M246 197h18M246 220h18M246 243h18M246 266h18"/>
+                <path d="M496 151h18M496 174h18M496 197h18M496 220h18M496 243h18M496 266h18"/>
+              </g>
+              <g fill="#d4dde4"><circle cx="240" cy="151" r="3"/><circle cx="240" cy="174" r="3"/><circle cx="240" cy="197" r="3"/><circle cx="240" cy="220" r="3"/><circle cx="240" cy="243" r="3"/><circle cx="240" cy="266" r="3"/><circle cx="520" cy="151" r="3"/><circle cx="520" cy="174" r="3"/><circle cx="520" cy="197" r="3"/><circle cx="520" cy="220" r="3"/><circle cx="520" cy="243" r="3"/><circle cx="520" cy="266" r="3"/></g>
+              <path d="M264 220 H193 V121 H154" class="wire wire-green"/><path d="M496 174 H571 V112 H601" class="wire wire-blue"/><path d="M496 220 H570 V220 H601" class="wire wire-purple"/>
+              <rect x="73" y="92" width="114" height="62" rx="10" class="svg-module"/><text x="130" y="119" text-anchor="middle" class="svg-module-title">GPIO D</text><text x="130" y="139" text-anchor="middle" class="svg-module-sub">PD12 · LED</text>
+              <circle cx="112" cy="200" r="11" class="led-lamp" id="svg-led"/><circle cx="112" cy="200" r="22" class="led-halo" id="svg-led-halo"/><text x="142" y="205" class="svg-label">Green LED · PD12</text>
+              <rect x="600" y="81" width="106" height="62" rx="10" class="svg-module"/><text x="653" y="108" text-anchor="middle" class="svg-module-title">BMP180</text><text x="653" y="128" text-anchor="middle" class="svg-module-sub">I2C1 · PB6/PB7</text>
+              <rect x="600" y="188" width="106" height="62" rx="10" class="svg-module"/><text x="653" y="215" text-anchor="middle" class="svg-module-title">AD4011</text><text x="653" y="235" text-anchor="middle" class="svg-module-sub">SPI1 · PA4–PA7</text>
+              <rect x="68" y="278" width="130" height="78" rx="10" class="svg-module inactive-module"/><text x="133" y="306" text-anchor="middle" class="svg-module-title">USER BUTTON</text><text x="133" y="326" text-anchor="middle" class="svg-module-sub">PA0 · not configured</text><text x="133" y="344" text-anchor="middle" class="svg-module-sub">in current firmware</text>
+              <path d="M198 317 H230 V266 H264" class="wire wire-muted" stroke-dasharray="6 6"/>
+              <text x="54" y="383" class="svg-footnote">PD13–PD15 are shown on the physical board but are not driven by this firmware.</text>
+              <rect x="548" y="298" width="158" height="64" rx="9" fill="#0d2c26" stroke="#28765f"/><text x="627" y="324" text-anchor="middle" class="svg-module-sub">ADC INPUT VOLTAGE</text><text x="627" y="348" text-anchor="middle" class="svg-module-title" id="svg-voltage">1.00 V</text>
+            </svg>
+            <div class="hardware-foot"><span><b class="legend-wire green"></b>GPIO output</span><span><b class="legend-wire blue"></b>I2C bus</span><span><b class="legend-wire purple"></b>SPI bus</span><span><b class="legend-wire muted"></b>Not configured</span></div>
+          </article>
+
+          <div class="hardware-side">
+            <article class="panel compact-panel"><div class="panel-head"><div><h3>ADC source control</h3><p>Input is applied on firmware reset</p></div><span class="icon-box">ϟ</span></div>
+              <div class="voltage-control"><strong id="voltage-label">1.00 V</strong><span>0.0–3.3 V</span></div>
+              <input id="adc-range" type="range" min="0" max="3.3" step="0.1" value="1.0" aria-label="AD4011 ADC input voltage">
+              <button class="button button-primary full-width" id="apply-voltage">Apply voltage &amp; reset</button>
+              <p class="fine-print">The AD4011 sample is read by firmware at boot. Applying a new input restarts the simulation.</p>
+            </article>
+            <article class="panel compact-panel"><div class="panel-head"><div><h3>Peripheral status</h3><p>Reported by this firmware build</p></div></div>
+              <div class="status-row"><span><i class="status-dot" id="gpio-dot"></i>GPIO / PD12 LED</span><b id="gpio-state">Waiting</b></div>
+              <div class="status-row"><span><i class="status-dot" id="i2c-dot"></i>BMP180 / I2C1</span><b id="i2c-state">Not checked</b></div>
+              <div class="status-row"><span><i class="status-dot" id="spi-dot"></i>AD4011 / SPI1</span><b id="spi-state">Not checked</b></div>
+              <div class="status-row"><span><i class="status-dot" id="uart-dot"></i>USART2</span><b id="uart-state">Waiting</b></div>
+            </article>
+          </div>
+        </div>
+        <article class="panel pin-panel"><div class="panel-head"><div><h3>Pin map</h3><p>Configured functions and current live state</p></div><span class="muted-text">STM32F407 Discovery mapping</span></div>
+          <div class="pin-grid" id="pin-grid">
+            <button class="pin-item" data-pin="PD12"><code>PD12</code><span>Green user LED · GPIO output</span><b id="pin-pd12">—</b></button>
+            <button class="pin-item" data-pin="PA2"><code>PA2</code><span>USART2 TX · AF7</span><b>UART</b></button>
+            <button class="pin-item" data-pin="PA3"><code>PA3</code><span>USART2 RX · AF7</span><b>UART</b></button>
+            <button class="pin-item" data-pin="PB6"><code>PB6</code><span>I2C1 SCL · AF4</span><b>I2C</b></button>
+            <button class="pin-item" data-pin="PB7"><code>PB7</code><span>I2C1 SDA · AF4</span><b>I2C</b></button>
+            <button class="pin-item" data-pin="PA4"><code>PA4</code><span>SPI1 chip select</span><b>SPI</b></button>
+            <button class="pin-item" data-pin="PA5"><code>PA5</code><span>SPI1 clock · AF5</span><b>SPI</b></button>
+            <button class="pin-item" data-pin="PA6"><code>PA6</code><span>SPI1 MISO · AF5</span><b>SPI</b></button>
+            <button class="pin-item" data-pin="PA7"><code>PA7</code><span>SPI1 MOSI · AF5</span><b>SPI</b></button>
+            <button class="pin-item unsupported" data-pin="PA0"><code>PA0</code><span>User button input · not configured</span><b>Not active</b></button>
+          </div><div class="pin-detail" id="pin-detail">Select a pin to see its role and current simulation state.</div>
+        </article>
+      </section>
+
+      <section class="view" id="view-dashboard">
+        <div class="intro-row"><div><h2>Live peripheral telemetry</h2><p>Values below come from actual firmware UART output over the local Renode socket.</p></div><button class="button" id="export-logs">↓ Export logs</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-icon green-icon">●</span><small>GPIO LED · PD12</small><strong id="dash-led">—</strong><em id="dash-led-sub">Waiting for firmware</em></article>
+          <article class="metric-card"><span class="metric-icon blue-icon">⌁</span><small>AD4011 · SPI1</small><strong id="dash-adc">—</strong><em id="dash-adc-sub">No sample yet</em></article>
+          <article class="metric-card"><span class="metric-icon purple-icon">↔</span><small>BMP180 · I2C1</small><strong id="dash-bmp">—</strong><em id="dash-bmp-sub">Chip ID probe</em></article>
+          <article class="metric-card"><span class="metric-icon amber-icon">◷</span><small>TIM2 timer updates</small><strong id="dash-ticks">0</strong><em>Heartbeat every 10 updates</em></article>
+        </div>
+        <div class="chart-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>ADC voltage samples</h3><p>One sample is read at each firmware boot/reset</p></div><span class="chart-value" id="chart-voltage-value">—</span></div><canvas id="voltage-chart" height="220" aria-label="ADC sample chart"></canvas></article>
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>GPIO state transitions</h3><p>PD12 values reported by timer interrupt</p></div><span class="chart-value" id="chart-led-value">—</span></div><canvas id="led-chart" height="220" aria-label="GPIO state chart"></canvas></article>
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>TIM2 interrupt heartbeat</h3><p>Counter updates reported by firmware UART</p></div><span class="chart-value" id="chart-tick-value">0</span></div><canvas id="tick-chart" height="220" aria-label="Timer interrupt chart"></canvas></article>
+        </div>
+        <div class="dashboard-lower">
+          <article class="panel uart-panel"><div class="panel-head"><div><h3>USART2 serial monitor</h3><p>Live firmware output · 115200 baud</p></div><span class="connected-label" id="uart-connected-label">DISCONNECTED</span></div><div class="terminal" id="uart-terminal" aria-live="polite"><div class="terminal-empty">Start the simulation to see firmware UART messages.</div></div><form id="uart-form" class="uart-form"><input id="uart-input" maxlength="40" placeholder="Send ASCII text to firmware…" autocomplete="off"><button class="button button-primary">Send</button></form></article>
+          <article class="panel sensor-panel"><div class="panel-head"><div><h3>Sensor measurements</h3><p>Only values sampled by firmware are shown</p></div></div>
+            <div class="sensor-reading"><span>AD4011 voltage</span><strong id="sensor-voltage">—</strong></div>
+            <div class="sensor-reading unavailable"><span>BMP180 temperature</span><strong>Not sampled</strong></div>
+            <div class="sensor-reading unavailable"><span>BMP180 pressure</span><strong>Not sampled</strong></div>
+            <p class="fine-print">The current firmware verifies BMP180 chip ID `0x55`; it does not yet read or compensate temperature and pressure registers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-registers">
+        <div class="intro-row"><div><h2>Live ARM and peripheral registers</h2><p>Values are read from Renode's Cortex-M4 and STM32F407 memory map.</p></div><button class="button button-primary" id="refresh-registers">↻ Read registers</button></div>
+        <div class="register-note" id="register-message">Start the simulation, then read registers. The core pauses briefly while the snapshot is collected.</div>
+        <div class="register-layout">
+          <article class="panel"><div class="panel-head"><div><h3>ARM Cortex-M4 core</h3><p>General-purpose registers · Renode snapshot</p></div><span class="board-tag">32-BIT</span></div><div id="core-registers" class="core-register-grid"><div class="placeholder">No register snapshot loaded.</div></div></article>
+          <article class="panel"><div class="panel-head"><div><h3>GPIO output bits</h3><p>GPIOD ODR · address 0x40020C14</p></div></div><div class="bit-register" id="gpio-bits"></div><div class="bit-legend"><span><i class="bit-lit"></i>HIGH</span><span><i class="bit-dark"></i>LOW</span><span>Bit 12 drives the green user LED</span></div></article>
+        </div>
+        <article class="panel register-table-panel"><div class="panel-head"><div><h3>Peripheral register snapshot</h3><p>Direct 32-bit memory-mapped reads</p></div></div><div class="table-wrap"><table><thead><tr><th>REGISTER</th><th>ADDRESS</th><th>VALUE</th><th>DETAIL</th></tr></thead><tbody id="peripheral-registers"><tr><td colspan="4" class="placeholder">Read registers to load actual values.</td></tr></tbody></table></div></article>
+        <article class="panel memory-map-panel"><div class="panel-head"><div><h3>Address map</h3><p>STM32F407 and ARM system region overview</p></div></div><div class="memory-map"><div><code>0x08000000</code><span>Flash · firmware and vector table</span><b>1 MB</b></div><div><code>0x20000000</code><span>SRAM · stack, data and BSS</span><b>192 KB</b></div><div><code>0x40000000</code><span>Peripheral region · GPIO, UART, timers, buses</span><b>MMIO</b></div><div><code>0xE000E000</code><span>System control space · NVIC and core control</span><b>Core</b></div></div></article>
+      </section>
+
+      <section class="view" id="view-tests">
+        <div class="intro-row"><div><h2>Automated peripheral validation</h2><p>Run the Robot Framework suite in Renode. Results are read from the generated XML report.</p></div><button class="button button-primary" id="run-tests">▶ Run all tests</button></div>
+        <div class="test-summary">
+          <article class="summary-card"><small>TOTAL CASES</small><strong id="test-total">—</strong></article>
+          <article class="summary-card pass-summary"><small>PASSED</small><strong id="test-passed">—</strong></article>
+          <article class="summary-card fail-summary"><small>FAILED</small><strong id="test-failed">—</strong></article>
+          <article class="summary-card"><small>SUCCESS RATE</small><strong id="test-rate">—</strong></article>
+          <article class="summary-card"><small>RUN STATE</small><strong id="test-state">Not run</strong></article>
+        </div>
+        <article class="panel report-panel"><div class="panel-head"><div><h3>Detailed test cases</h3><p>Each result appears after the test runner finishes</p></div><a class="report-link" href="/report.html" target="_blank" rel="noreferrer">Open Robot report ↗</a></div><div class="table-wrap"><table><thead><tr><th>TEST CASE</th><th>CHECK</th><th>STATUS</th><th>DETAIL</th></tr></thead><tbody id="test-cases"><tr><td colspan="4" class="placeholder">No tests have run from this website yet.</td></tr></tbody></table></div></article>
+        <article class="panel report-panel"><div class="panel-head"><div><h3>Test runner output</h3><p>Captured Renode Robot Framework console output</p></div></div><pre class="test-output" id="test-output">Run the suite to capture its actual output here.</pre></article>
+        <p class="fine-print report-limit">This page shows the current run only. Test history and PDF export are not implemented. A failed case remains failed in this report; no example results are inserted.</p>
+      </section>
+
+      <footer class="page-footer"><span>Virtual ARM Cortex-M4 · Bare-metal C · Renode</span><span>Local demo · No data leaves this computer</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Assemble the virtual STM32F407 board and attach its modeled sensor devices.
+mach create
+machine LoadPlatformDescription @platforms/boards/stm32f4_discovery-kit.repl
+machine LoadPlatformDescriptionFromString "bmp180: Sensors.BMP180 @ i2c1 0x77"
+machine LoadPlatformDescriptionFromString "adc: Analog.AD4011_ADC @ spi1 { referenceVoltage: 3.3 }"
+machine LoadPlatformDescriptionFromString "vin: Analog.ADCChannelSource @ adc 0"
+sysbus.spi1.adc.vin Volts 1.0
+sysbus LoadELF @build/firmware.elf

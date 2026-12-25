@@ -1,0 +1,14 @@
+/build/
+!/build/.gitkeep
+/firmware.elf
+/gpio_validation.exe
+/gpio_validation
+/driver_error_validation.exe
+/output/
+/logs/
+/snapshots/
+/robot_output.xml
+/log.html
+/report.html
+__pycache__/
+*.pyc

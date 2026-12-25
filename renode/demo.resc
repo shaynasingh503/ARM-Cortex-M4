@@ -1,0 +1,4 @@
+# GUI demo: UART analyzer shows startup, timer, sensor and RX acknowledgement text.
+include @renode/board.resc
+showAnalyzer sysbus.usart2
+start
