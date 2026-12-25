@@ -18,6 +18,38 @@ Bare-metal **Embedded C** and **C++** projects for the STM32F407 Cortex-M4, vali
 - **Embedded C++ firmware** — initializes the Discovery LED through a C++ class and uses the C drivers for UART and timer interrupts. The example prints `CPP_READY`, followed by LED transitions and timer heartbeats.
 - **Host validation** — C and C++ GPIO tests and C driver argument checks.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    C[Embedded C application<br/>firmware/main.c]
+    CPP[Embedded C++ application<br/>firmware/main.cpp]
+    C --> GCC[ARM GNU Toolchain]
+    CPP --> GCC
+    Drivers[C peripheral drivers<br/>src/]
+    Startup[C startup and vector table<br/>firmware/startup.c]
+    Drivers --> GCC
+    Startup --> GCC
+    GCC --> ELF[ARM firmware ELF]
+    ELF --> Renode[Renode STM32F407 virtual board]
+    Renode --> CPU[ARM Cortex-M4 CPU]
+    CPU --> GPIO[GPIO D / PD12 LED]
+    CPU --> UART[USART2 / PA2 and PA3]
+    CPU --> TIM[TIM2 timer]
+    CPU --> I2C[I2C1 / PB6 and PB7]
+    CPU --> SPI[SPI1 / PA4–PA7]
+    I2C --> BMP[BMP180 virtual sensor]
+    SPI --> ADC[AD4011 virtual ADC]
+    TIM --> NVIC[NVIC interrupt controller]
+    UART --> NVIC
+    NVIC --> ISR[C interrupt handlers]
+    ISR --> GPIO
+    ISR --> UART
+    GDB[ARM GDB] -. optional debugging .-> Renode
+```
+
+The C and C++ applications are built separately. Both use the C startup code and peripheral drivers. The C application also exercises I2C and SPI sensor models. TIM2 and USART2 interrupts are routed through the NVIC to the C handlers.
+
 ## Results
 
 ### Renode UART demonstration
